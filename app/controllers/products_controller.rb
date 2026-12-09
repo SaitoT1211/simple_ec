@@ -3,6 +3,9 @@ class ProductsController < ApplicationController
   #ログイン前でも商品一覧と商品詳細は閲覧可能
   allow_unauthenticated_access only: [:index, :show]
 
+  # 商品情報を取得する処理を共通化
+  before_action :set_product, only: [:show, :edit, :update, :destroy]
+
   #商品一覧を表示する処理
   def index
     #検索キーワードを取得
@@ -29,21 +32,14 @@ class ProductsController < ApplicationController
 
   # 商品詳細を表示する処理
   def show
-    # URLで指定されたIDの商品を取得
-    @product = Product.find(params[:id])
   end
 
   # 商品編集画面を表示する処理
   def edit
-    # URLで指定されたIDの商品を取得
-    @product = Product.find(params[:id])
   end
 
   # 商品を更新する処理
   def update
-    # 更新対象の商品を取得
-    @product = Product.find(params[:id])
-
     # 入力内容で商品を更新
     if @product.update(product_params)
       # 更新成功なら商品詳細画面へ移動
@@ -56,9 +52,6 @@ class ProductsController < ApplicationController
 
   # 商品を削除する処理
   def destroy
-    #URLで指定されたIDの商品を取得
-    @product = Product.find(params[:id])
-
     # 商品をデータベースから削除
     @product.destroy
 
@@ -89,6 +82,11 @@ class ProductsController < ApplicationController
 
   #ここから下は共通処理 外部から直接呼び出せない - private は、その下にあるメソッドに適用される
   private
+
+  # 商品情報を取得する共通処理
+  def set_product
+    @product = Product.find(params[:id])
+  end
 
   #保存を許可する入力項目を指定
   def product_params

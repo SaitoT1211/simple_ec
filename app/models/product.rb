@@ -10,12 +10,14 @@ class Product < ApplicationRecord
   validates :name, presence: { message: "を入力してください" }
 
   #価格は必須で、0以上の背数
-  validates :price, presence: true, 
-                numericality: { 
-                  only_integer: true, 
-                  greater_than_or_equal_to: 0,
-                  message: "は0以上の金額を入力してください"
-                }
+  validates :price, 
+            presence: { message: "を入力してください" },
+            numericality: { 
+              only_integer: true, 
+              greater_than_or_equal_to: 0,
+              message: "は0以上の金額を入力してください",
+              allow_blank: true
+            }
 
   # カテゴリーは必須
   validates :category, presence: { message: "を選択してください" }

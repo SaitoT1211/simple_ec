@@ -3,7 +3,7 @@ class OrdersController < ApplicationController
   # 注文確認画面を表示する処理
   def confirm
     # カート情報を取得
-    cart = session[:cart] || {}
+    cart = current_cart
 
     # カートが空なら商品一覧へ戻る
     if cart.empty?
@@ -15,12 +15,7 @@ class OrdersController < ApplicationController
     @cart_items = Product.where(id: cart.keys)
 
     # 合計金額を計算
-    @total_price = 0 
-
-    @cart_items.each do |product|
-      quantity = cart[product.id.to_s]
-      @total_price += product.price * quantity
-    end
+    @total_price = calculate_total_price(@cart_items, cart)
 
     # 確認画面を表示した時点の商品情報を保存
     session[:confirmed_cart] = {}
@@ -39,7 +34,7 @@ class OrdersController < ApplicationController
   # 注文を確定する処理
   def create
     #カート情報を取得
-    cart = session[:cart] || {}
+    cart = current_cart
 
     #カートが空なら商品一覧へ戻る
     if cart.empty?
@@ -79,13 +74,8 @@ class OrdersController < ApplicationController
       end
     end
 
-
-
     # 注文金額を計算
-    products.each do |product|
-      # 商品価格 × 数量
-      total_price += product.price * cart[product.id.to_s]
-    end
+    total_price = calculate_total_price(products,cart)
 
     # 注文情報を作成し、ログイン中のユーザーを紐づける
     order = Order.create!(
@@ -124,4 +114,25 @@ class OrdersController < ApplicationController
     # URLから注文IDを取得して注文情報を検索
     @order = current_user.orders.find(params[:id])
   end
+
+  private
+
+  #カート情報を取得する共通処理
+  def current_cart
+    session[:cart] || {}
+  end
+
+  # 合計金額を計算する共通処理
+  def calculate_total_price(products, cart)
+    total_price = 0
+
+    products.each do |product|
+      quantity = cart[product.id.to_s]
+      total_price += product.price * quantity
+    end
+
+    return total_price
+  end
+
+
 end
