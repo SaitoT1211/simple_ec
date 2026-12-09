@@ -1,0 +1,118 @@
+/* 共通カラー設定 */
+@use "variables" as *;
+
+/* ==========================
+   商品登録・編集画面
+========================== */
+
+// フォーム画面全体
+.product-form-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+// 説明文
+.form-description {
+  margin-top: -16px;
+  margin-bottom: 28px;
+  color: #64748b;
+}
+
+// フォームカード
+.product-form-card {
+  padding: 32px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+// フォーム全体
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+// 入力項目
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+// エラーメッセージ
+.form-errors {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #dc2626;
+
+  p {
+    margin: 4px 0;
+  }
+}
+
+// ボタンエリア
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+// 登録ボタン
+.form-submit-button {
+  padding: 12px 24px;
+  font-weight: bold;
+}
+
+// キャンセルボタン
+.form-cancel-button {
+  padding: 10px 18px;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  color: $text-color;
+
+  &:hover {
+    background-color: #f1f5f9;
+    text-decoration: none;
+  }
+}
+
+// スマートフォン表示
+@media (max-width: 480px) {
+  .product-form-card {
+    padding: 20px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-submit-button {
+    width: 100%;
+  }
+
+  .form-cancel-button {
+    text-align: center;
+  }
+}

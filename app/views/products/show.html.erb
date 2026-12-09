@@ -1,50 +1,77 @@
-<h1>商品詳細</h1>
+<div class="product-detail-page">
 
-<!-- 商品画像が登録されているか確認 -->
-<% if @product.image.attached? %>
+  <!-- 商品詳細の見出し -->
+  <h1 class="page-title">商品詳細</h1>
 
-  <!-- 商品画像を表示 -->
-  <%= image_tag @product.image %>
+  <!-- 商品画像と商品情報を横並びにする -->
+  <div class="product-detail">
 
-<% end %>
+    <!-- 左側：商品画像 -->
+    <div class="product-detail-image">
+      <% if @product.image.attached? %>
+        <!-- 登録されている商品画像 -->
+        <%= image_tag @product.image, class: "detail-image" %>
+      <% else %>
+        <!-- 画像が登録されていない場合 -->
+        <div class="no-image">画像なし</div>
+      <% end %>
+    </div>
 
-<!-- 商品名を表示 -->
-<p>
-  商品名：
-  <%= @product.name %>
-</p>
+    <!-- 右側：商品情報 -->
+    <div class="product-detail-info">
 
-<!-- 商品カテゴリー -->
-<p>
-  カテゴリー：<%= @product.category %>
-</p>
+      <!-- 商品カテゴリー -->
+      <p class="detail-category">
+        <%= @product.category %>
+      </p>
 
-<!-- 価格を表示 -->
-<p>
-  価格：
-  <%= @product.price %>円
-</p>
+      <!-- 商品名 -->
+      <h2 class="detail-name">
+        <%= @product.name %>
+      </h2>
 
-<!-- 商品説明を表示 -->
-<p>
-  商品説明：
-  <%= @product.description %>
-</p>
+      <!-- 商品価格 -->
+      <p class="detail-price">
+        <%= number_with_delimiter(@product.price) %>円
+      </p>
 
-<!-- 商品削除ボタン -->
-<%= button_to "商品を削除する",
-    product_path(@product),
-    method: :delete,
-    data: { turbo_confirm: "この商品を削除しますか？" } %>
+      <!-- 商品説明 -->
+      <div class="detail-description">
+        <h3>商品説明</h3>
+        <p><%= @product.description %></p>
+      </div>
 
+      <!-- カートに商品を追加するボタン -->
+      <%= button_to "カートに追加する",
+          add_to_cart_path(@product),
+          method: :post,
+          class: "add-cart-button" %>
 
-<!-- 商品一覧へ戻るリンク -->
-<%= link_to "商品一覧へ戻る", products_path %>
+      <!-- ログイン中だけ編集・削除ボタンを表示 -->
+      <% if authenticated? %>
+        <div class="product-management">
 
-<!-- カートに商品を追加するボタン -->
-<%= button_to "カートに追加する",
-    add_to_cart_path(@product),
-    method: :post %>
+          <!-- 商品編集画面へのリンク -->
+          <%= link_to "商品を編集する",
+              edit_product_path(@product),
+              class: "edit-product-button" %>
 
-<!-- 商品編集画面へのリンク -->
-<%= link_to "商品を編集する", edit_product_path(@product) %>
+          <!-- 商品削除ボタン -->
+          <%= button_to "商品を削除する",
+              product_path(@product),
+              method: :delete,
+              data: { turbo_confirm: "この商品を削除しますか？" },
+              class: "delete-product-button" %>
+
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+
+  <!-- 商品一覧へ戻るリンク -->
+  <div class="back-link-area">
+    <%= link_to "← 商品一覧へ戻る", products_path %>
+  </div>
+
+</div>

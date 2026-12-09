@@ -1,88 +1,101 @@
-<h1>商品一覧</h1>
 
+<div class="products-page">
 
-<!-- ログイン状態によって表示を切り替える -->
-<% if authenticated? %>
+  <!-- ページタイトル -->
+  <div class="products-heading">
+    <div>
+      <h1>商品一覧</h1>
+      <p>お気に入りの商品を見つけましょう。</p>
+    </div>
 
-  <!-- ログイン中 -->
-  <%= button_to "ログアウト", session_path, method: :delete %>
+    <!-- ログイン中だけ商品登録ボタンを表示 -->
+    <% if authenticated? %>
+      <%= link_to "＋ 商品を登録する",
+          new_product_path,
+          class: "register-button" %>
+    <% end %>
+  </div>
 
-<% else %>
+  <!-- 商品検索エリア -->
+  <div class="search-area">
+    <%= form_with url: products_path, method: :get, class: "search-form" do |form| %>
 
-  <!-- ログアウト中 -->
-  <%= link_to "ログイン", new_session_path %>
-  <%= link_to "新規会員登録", "/sign_up" %>
+      <!-- 商品名の検索欄 -->
+      <%= form.text_field :keyword,
+          value: params[:keyword],
+          placeholder: "商品名を入力",
+          class: "search-input" %>
 
-<% end %>
+      <!-- カテゴリーの選択欄 -->
+      <%= form.select :category, [
+          ["パソコン", "パソコン"],
+          ["周辺機器", "周辺機器"],
+          ["文房具", "文房具"]
+        ],
+        { include_blank: "すべてのカテゴリー" },
+        { selected: params[:category], class: "search-select" } %>
 
-
-<!-- 商品登録画面へのリンク -->
-<%= link_to "商品を登録する", new_product_path %>
-
-  <!-- 商品検索フォーム -->
-  <%= form_with url: products_path, method: :get do |form| %>
-
-    <!-- 検索キーワードの入力欄 -->
-    <%= form.text_field :keyword, value: params[:keyword], placeholder: "商品名を入力" %>
-
-    <!-- カテゴリー選択欄 -->
-    <%= form.select :category, [
-        ["パソコン", "パソコン"],
-        ["周辺機器", "周辺機器"],
-        ["文房具", "文房具"]
-      ], { include_blank: "すべてのカテゴリー" },
-      { selected: params[:category] } %>
-
-    <!-- 検索ボタン -->
-    <%= form.submit "検索" %>
-  <% end %>
-
-  <!-- 商品一覧に戻るリンク（検索解除） -->
-  <%= link_to "検索を解除する", products_path %>
-
-  <% if @products.any? %>
-
-    <!-- 商品一覧を繰り返し表示 -->
-    <% @products.each do |product| %>
-
-      <div>
-        <!-- 商品画像が登録されているか確認 -->
-        <% if product.image.attached? %>
-
-          <!-- 商品画像を表示 -->
-          <%= image_tag product.image, width: 200 %>
-        <% end %>
-
-        <!-- 商品名 -->
-        <h2>
-          <%= product.name %>
-        </h2>
-
-        <!-- 商品カテゴリー -->
-        <p>
-          カテゴリー：<%= product.category %>
-        </p>
-
-        <!-- 商品価格 -->
-        <p>
-          価格：<%= number_with_delimiter(product.price) %>円
-        </p>
-
-        <!-- 商品詳細画面へのリンク -->
-        <%= link_to "商品詳細を見る", product_path(product) %>
-      </div>
-
-      <hr>
+      <!-- 検索ボタン -->
+      <%= form.submit "検索", class: "search-button" %>
     <% end %>
 
+    <!-- 検索条件を解除 -->
+    <%= link_to "検索を解除する",
+        products_path,
+        class: "clear-search" %>
+  </div>
+
+  <!-- 商品一覧 -->
+  <% if @products.any? %>
+
+    <!-- 商品カード全体を囲む -->
+    <div class="product-grid">
+
+      <!-- 商品ごとにカードを作成 -->
+      <% @products.each do |product| %>
+        <div class="product-card">
+
+          <!-- 商品画像 -->
+          <div class="product-image-area">
+            <% if product.image.attached? %>
+              <%= image_tag product.image, class: "product-card-image" %>
+            <% else %>
+              <div class="no-image">画像なし</div>
+            <% end %>
+          </div>
+
+          <!-- 商品情報 -->
+          <div class="product-card-body">
+            <p class="product-category">
+              <%= product.category %>
+            </p>
+
+            <h2 class="product-name">
+              <%= product.name %>
+            </h2>
+
+            <p class="product-price">
+              <%= number_with_delimiter(product.price) %>円
+            </p>
+
+            <!-- 商品詳細へのリンク -->
+            <%= link_to "商品詳細を見る",
+                product_path(product),
+                class: "detail-button" %>
+          </div>
+
+        </div>
+      <% end %>
+
+    </div>
+
   <% else %>
+
     <!-- 商品が見つからなかった場合 -->
-    <p>該当する商品はありません。</p>
+    <div class="empty-message">
+      <p>該当する商品はありません。</p>
+    </div>
 
-<% end %>
+  <% end %>
 
-<!-- 注文履歴へのリンク -->
-<%= link_to "注文履歴を見る", orders_path %>
-
-<!-- ショッピングカートへのリンク -->
-<%= link_to "カートを見る", cart_path %>
+</div>

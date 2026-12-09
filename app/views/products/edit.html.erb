@@ -1,55 +1,78 @@
-<h1>商品編集</h1>
+<div class="product-form-page">
 
-<!-- 入力エラーがある場合 -->
-<% if @product.errors.any? %>
-  <% @product.errors.full_messages.each do |message| %>
-    <p style="color: red;"><%= message %></p>
-  <% end %>
-<% end %>
+  <!-- ページタイトル -->
+  <h1>商品編集</h1>
+  <p class="form-description">商品情報を変更してください。</p>
 
+  <!-- 商品編集フォームのカード -->
+  <div class="product-form-card">
 
-<!-- 商品編集フォームを作成 -->
-<%= form_with model: @product do |form| %>
+    <!-- 入力エラーがある場合だけ表示 -->
+    <% if @product.errors.any? %>
+      <div class="form-errors">
+        <p>入力内容にエラーがあります（<%= @product.errors.count %>件）</p>
 
-  <!-- 商品名の入力欄 -->
-  <div>
-    <%= form.label :name, "商品名" %>
-    <%= form.text_field :name %>
+        <!-- エラー内容 -->
+        <% @product.errors.full_messages.each do |message| %>
+          <p><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- 商品編集フォーム -->
+    <%= form_with model: @product, class: "product-form" do |form| %>
+
+      <!-- 商品名 -->
+      <div class="form-group">
+        <%= form.label :name, "商品名" %>
+        <%= form.text_field :name, placeholder: "商品名を入力してください" %>
+      </div>
+
+      <!-- カテゴリー -->
+      <div class="form-group">
+        <%= form.label :category, "カテゴリー" %>
+        <%= form.select :category, [
+          ["パソコン", "パソコン"],
+          ["周辺機器", "周辺機器"],
+          ["文房具", "文房具"]
+        ], { include_blank: "カテゴリーを選択してください" } %>
+      </div>
+
+      <!-- 価格 -->
+      <div class="form-group">
+        <%= form.label :price, "価格（円）" %>
+        <%= form.number_field :price, placeholder: "価格を入力してください" %>
+      </div>
+
+      <!-- 商品説明 -->
+      <div class="form-group">
+        <%= form.label :description, "商品説明" %>
+        <%= form.text_area :description, rows: 5, placeholder: "商品の説明を入力してください" %>
+      </div>
+
+      <!-- 商品画像 -->
+      <div class="form-group">
+        <%= form.label :image, "商品画像" %>
+        <%= form.file_field :image %>
+
+        <!-- 現在登録されている画像 -->
+        <% if @product.image.attached? %>
+          <p>現在の商品画像</p>
+          <%= image_tag @product.image, width: 150 %>
+        <% end %>
+      </div>
+
+      <!-- 更新ボタンとキャンセルボタン -->
+      <div class="form-actions">
+        <%= form.submit "商品を更新する", class: "form-submit-button" %>
+
+        <!-- 商品詳細画面へ戻る -->
+        <%= link_to "キャンセル",
+            product_path(@product),
+            class: "form-cancel-button" %>
+      </div>
+
+    <% end %>
+
   </div>
-
-  <!-- 商品カテゴリーの入力欄 -->
-  <div>
-    <%= form.label :category, "カテゴリー" %>
-    <%= form.select :category, [
-      ["パソコン", "パソコン"],
-      ["周辺機器", "周辺機器"],
-      ["文房具", "文房具"]
-    ], { include_blank: "カテゴリーを選択してください" } %>
-  </div>
-
-
-  <!-- 価格の入力欄 -->
-  <div>
-    <%= form.label :price, "価格" %>
-    <%= form.number_field :price %>
-  </div>
-
-  <!-- 商品説明の入力欄 -->
-  <div>
-    <%= form.label :description, "商品説明" %>
-    <%= form.text_area :description %>
-  </div>
-
-  <!-- 商品画像の入力欄 -->
-  <div>
-    <%= form.label :image, "商品画像" %>
-    <%= form.file_field :image %>
-  </div>
-
-  <!-- 更新ボタン -->
-  <%= form.submit "商品を更新する" %>
-
-<% end %>
-
-<!-- 商品詳細画面へ戻るリンク -->
-<%= link_to "商品詳細へ戻る", product_path(@product) %>s
+</div>
