@@ -1,29 +1,59 @@
-<h1>新規会員登録</h1>
 
-<!-- ユーザー登録フォーム -->
-<%= form_with model: User.new, url: "/sign_up" do |form| %>
+<div class="auth-page">
 
-  <!-- 名前入力欄 -->
-  <p>名前</p>
-  <%= form.text_field :name, required: true %>
+  <!-- 会員登録カード -->
+  <div class="auth-card">
 
-  <!-- メールアドレス入力欄 -->
-  <p>メールアドレス</p>
-  <%= form.email_field :email_address, required: true %>
+    <!-- ページタイトル -->
+    <h1>新規会員登録</h1>
+    <p class="auth-description">
+      必要な情報を入力してアカウントを作成してください。
+    </p>
 
-  <!-- パスワード入力欄 -->
-  <p>パスワード</p>
-  <%= form.password_field :password, required: true %>
+    <!-- ユーザー登録フォーム -->
+    <%= form_with model: User.new, url: "/sign_up", class: "auth-form" do |form| %>
 
-  <!-- パスワード確認欄 -->
-  <p>パスワード（確認）</p>
-  <%= form.password_field :password_confirmation, required: true %>
+      <!-- 名前 -->
+      <div class="auth-form-group">
+        <%= form.label :name, "名前" %>
+        <%= form.text_field :name,
+            required: true,
+            placeholder: "名前を入力してください" %>
+      </div>
 
-  <br><br>
+      <!-- メールアドレス -->
+      <div class="auth-form-group">
+        <%= form.label :email_address, "メールアドレス" %>
+        <%= form.email_field :email_address,
+            required: true,
+            placeholder: "メールアドレスを入力してください" %>
+      </div>
 
-  <!-- 登録ボタン -->
-  <%= form.submit "会員登録する" %>
+      <!-- パスワード -->
+      <div class="auth-form-group">
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password,
+            required: true,
+            placeholder: "パスワードを入力してください" %>
+      </div>
 
-<% end %>
+      <!-- パスワード確認 -->
+      <div class="auth-form-group">
+        <%= form.label :password_confirmation, "パスワード（確認）" %>
+        <%= form.password_field :password_confirmation,
+            required: true,
+            placeholder: "もう一度パスワードを入力してください" %>
+      </div>
 
+      <!-- 登録ボタン -->
+      <%= form.submit "会員登録する", class: "auth-submit-button" %>
 
+    <% end %>
+
+    <!-- ログイン画面へのリンク -->
+    <div class="auth-links">
+      <%= link_to "すでにアカウントをお持ちの方はこちら", new_session_path %>
+    </div>
+
+  </div>
+</div>

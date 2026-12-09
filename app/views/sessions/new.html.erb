@@ -1,43 +1,67 @@
-<h1>ログイン</h1>
 
-<!-- エラーメッセージ -->
-<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<div class="auth-page">
 
-<!-- 通知メッセージ -->
-<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+  <!-- ログインカード -->
+  <div class="auth-card">
 
-<!-- ログインフォーム -->
-<%= form_with url: session_path do |form| %>
+    <!-- ページタイトル -->
+    <h1>ログイン</h1>
+    <p class="auth-description">
+      アカウントにログインしてください。
+    </p>
 
-  <!-- メールアドレス入力欄 -->
-  <%= form.email_field :email_address, 
-      required: true, 
-      autofocus: true, 
-      autocomplete: "username", 
-      placeholder: "メールアドレス", 
-      value: params[:email_address] %>
-      
-      <br>
+    <!-- エラーメッセージ -->
+    <% if flash[:alert] %>
+      <div class="auth-error">
+        <%= flash[:alert] %>
+      </div>
+    <% end %>
 
-  <!-- パスワード入力欄 -->
-  <%= form.password_field :password, 
-      required: true, 
-      autocomplete: "current-password", 
-      placeholder: "パスワード", 
-      maxlength: 72 %>
+    <!-- 通知メッセージ -->
+    <% if flash[:notice] %>
+      <div class="auth-notice">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
 
-      <br>
+    <!-- ログインフォーム -->
+    <%= form_with url: session_path, class: "auth-form" do |form| %>
 
+      <!-- メールアドレス -->
+      <div class="auth-form-group">
+        <%= form.label :email_address, "メールアドレス" %>
+        <%= form.email_field :email_address,
+            required: true,
+            autofocus: true,
+            autocomplete: "username",
+            placeholder: "メールアドレス",
+            value: params[:email_address] %>
+      </div>
 
-  <!-- 会員登録画面へのリンク -->
-  <%= link_to "新規会員登録はこちら", "/sign_up" %>  
+      <!-- パスワード -->
+      <div class="auth-form-group">
+        <%= form.label :password, "パスワード" %>
+        <%= form.password_field :password,
+            required: true,
+            autocomplete: "current-password",
+            placeholder: "パスワード",
+            maxlength: 72 %>
+      </div>
 
+      <!-- ログインボタン -->
+      <%= form.submit "ログイン", class: "auth-submit-button" %>
 
-  <!-- ログインボタン -->
-  <%= form.submit "ログイン" %>
-<% end %>
+    <% end %>
 
-<br>
+    <!-- 会員登録へのリンク -->
+    <div class="auth-links">
+      <%= link_to "新規会員登録はこちら", "/sign_up" %>
+    </div>
 
-<!-- パスワード再設定画面へのリンク -->
-<%= link_to "Forgot password?", new_password_path %>
+    <!-- パスワード再設定へのリンク -->
+    <div class="auth-links">
+      <%= link_to "パスワードを忘れた場合", new_password_path %>
+    </div>
+
+  </div>
+</div>

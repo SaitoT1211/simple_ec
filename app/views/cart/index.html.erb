@@ -1,55 +1,111 @@
-<h1>ショッピングカート</h1>
+<div class="cart-page">
 
-<!-- カート内の商品があるか確認 -->
-<% if @cart_items.any? %>
+  <!-- ページタイトル -->
+  <h1>ショッピングカート</h1>
+  <p class="cart-description">カートに入っている商品を確認できます。</p>
 
-  <!-- カート内の商品を繰り返し表示 -->
-  <% @cart_items.each do |product| %>
+  <!-- カート内の商品があるか確認 -->
+  <% if @cart_items.any? %>
 
-    <div>
-      <!-- 商品名 -->
-      <h2><%= product.name %></h2>
+    <div class="cart-layout">
 
-      <!--　商品価格 -->
-      <p>価格: <%= number_with_delimiter(product.price) %> 円</p>
+      <!-- 左側：カート内の商品一覧 -->
+      <div class="cart-items">
 
-      <!-- 商品数量の変更フォーム -->
-      <%= form_with url: update_cart_item_path(product),
-          method: :patch do |form| %>
+        <!-- 商品ごとに表示 -->
+        <% @cart_items.each do |product| %>
 
-        <!-- 数量入力欄 -->
-        <%= form.number_field :quantity,
-            value: session[:cart][product.id.to_s],
-            min: 1 %>
+          <div class="cart-item">
 
-        <!-- 変更ボタン -->
-        <%= form.submit "数量を変更する" %>
+            <!-- 商品画像 -->
+            <div class="cart-item-image">
+              <% if product.image.attached? %>
+                <%= image_tag product.image, class: "cart-product-image" %>
+              <% else %>
+                <div class="no-image">画像なし</div>
+              <% end %>
+            </div>
 
-      <% end %>
+            <!-- 商品情報 -->
+            <div class="cart-item-info">
 
+              <!-- 商品カテゴリー -->
+              <p class="cart-item-category">
+                <%= product.category %>
+              </p>
 
-      <!-- 削除ボタン -->
-      <%= button_to "カートから削除",
-          remove_from_cart_path(product),
-          method: :delete %>
+              <!-- 商品名 -->
+              <h2><%= product.name %></h2>
+
+              <!-- 商品価格 -->
+              <p class="cart-item-price">
+                <%= number_with_delimiter(product.price) %>円
+              </p>
+
+              <!-- 数量変更フォーム -->
+              <%= form_with url: update_cart_item_path(product),
+                  method: :patch,
+                  class: "cart-quantity-form" do |form| %>
+
+                <%= form.label :quantity, "数量" %>
+
+                <%= form.number_field :quantity,
+                    value: session[:cart][product.id.to_s],
+                    min: 1 %>
+
+                <%= form.submit "変更する" %>
+
+              <% end %>
+
+              <!-- カートから削除 -->
+              <%= button_to "カートから削除",
+                  remove_from_cart_path(product),
+                  method: :delete,
+                  class: "cart-delete-button" %>
+
+            </div>
+          </div>
+
+        <% end %>
+
+      </div>
+
+      <!-- 右側：注文内容 -->
+      <div class="cart-summary">
+
+        <h2>注文内容</h2>
+
+        <!-- 合計金額 -->
+        <div class="cart-total">
+          <span>合計金額</span>
+          <strong>
+            <%= number_with_delimiter(@total_price) %>円
+          </strong>
+        </div>
+
+        <!-- 注文確定ボタン -->
+        <%= button_to "注文を確定する",
+            create_order_path,
+            method: :post,
+            class: "checkout-button" %>
+
+      </div>
+
     </div>
 
-    <hr>
+  <% else %>
+
+    <!-- カートが空の場合 -->
+    <div class="empty-cart">
+      <p>カートに商品がありません。</p>
+      <%= link_to "商品を探す", products_path, class: "empty-cart-button" %>
+    </div>
 
   <% end %>
 
-  <!-- カート内の合計金額 -->
-  <h2>合計金額：<%= number_with_delimiter(@total_price) %>円</h2>
+  <!-- 商品一覧へ戻るリンク -->
+  <div class="cart-back-link">
+    <%= link_to "← 商品一覧へ戻る", products_path %>
+  </div>
 
-  <!-- 注文を確定するボタン -->
-  <%= button_to "注文を確定する", 
-      create_order_path,
-      method: :post %>
-
-<% else %>
-  <!-- カートが空の場合 -->
-  <p>カートに商品がありません。</p>
-<% end %>
-
-<!-- 商品一覧へ戻るリンク -->
-<%= link_to "商品一覧へ戻る", products_path %>
+</div>

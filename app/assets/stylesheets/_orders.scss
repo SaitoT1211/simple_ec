@@ -1,0 +1,138 @@
+
+/* 共通カラー設定 */
+@use "variables" as *;
+
+/* ==========================
+   注文履歴画面
+========================== */
+
+// 注文履歴画面全体
+.orders-page {
+  padding-bottom: 40px;
+}
+
+// 説明文
+.orders-description {
+  margin-top: -16px;
+  margin-bottom: 28px;
+  color: #64748b;
+}
+
+// 注文カード一覧
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// 注文カード
+.order-card {
+  padding: 24px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+// 注文カードの見出し
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid $border-color;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  span {
+    padding: 4px 12px;
+    border-radius: 20px;
+    background-color: #dbeafe;
+    color: $primary-color;
+    font-size: 12px;
+  }
+}
+
+// 注文情報
+.order-card-info {
+  display: flex;
+  gap: 60px;
+  padding: 20px 0;
+
+  p {
+    margin: 4px 0;
+  }
+}
+
+// 項目名
+.order-label {
+  color: #64748b;
+  font-size: 13px;
+}
+
+// 合計金額
+.order-total {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+// 注文詳細ボタン
+.order-detail-button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background-color: $primary-color;
+  color: #ffffff;
+
+  &:hover {
+    color: #ffffff;
+    text-decoration: none;
+  }
+}
+
+// 注文履歴がない場合
+.empty-orders {
+  padding: 60px 20px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-align: center;
+
+  p {
+    margin-bottom: 24px;
+    color: #64748b;
+  }
+}
+
+// 商品を探すボタン
+.empty-orders-button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  background-color: $primary-color;
+  color: #ffffff;
+
+  &:hover {
+    color: #ffffff;
+    text-decoration: none;
+  }
+}
+
+// 商品一覧へ戻る
+.orders-back-link {
+  margin-top: 24px;
+}
+
+// スマートフォン
+@media (max-width: 480px) {
+  .order-card-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+}

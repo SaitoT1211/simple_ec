@@ -1,0 +1,203 @@
+/* 共通カラー設定 */
+@use "variables" as *;
+
+/* ==========================
+   ショッピングカート画面
+========================== */
+
+// カート画面全体
+.cart-page {
+  padding-bottom: 40px;
+}
+
+// 説明文
+.cart-description {
+  margin-top: -16px;
+  margin-bottom: 28px;
+  color: #64748b;
+}
+
+// 商品一覧と注文内容を横並びにする
+.cart-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+// カート内の商品一覧
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// 商品カード
+.cart-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+// 商品画像エリア
+.cart-item-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  min-width: 160px;
+  height: 150px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+}
+
+// 商品画像
+.cart-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// 商品情報
+.cart-item-info {
+  flex: 1;
+
+  h2 {
+    margin: 4px 0 8px;
+    font-size: 18px;
+  }
+}
+
+// 商品カテゴリー
+.cart-item-category {
+  margin: 0;
+  color: $primary-color;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+// 商品価格
+.cart-item-price {
+  margin: 8px 0 16px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+// 数量変更フォーム
+.cart-quantity-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  label {
+    font-size: 14px;
+  }
+
+  input[type="number"] {
+    width: 80px;
+  }
+}
+
+// 削除ボタン
+.cart-delete-button {
+  background-color: #dc2626;
+
+  &:hover {
+    background-color: #b91c1c;
+  }
+}
+
+// 注文内容カード
+.cart-summary {
+  padding: 24px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+
+  h2 {
+    margin-top: 0;
+    font-size: 20px;
+  }
+}
+
+// 合計金額
+.cart-total {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 24px 0;
+  padding-top: 20px;
+  border-top: 1px solid $border-color;
+
+  strong {
+    font-size: 26px;
+  }
+}
+
+// 注文確定ボタン
+.checkout-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+// カートが空の場合
+.empty-cart {
+  padding: 60px 20px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+  text-align: center;
+
+  p {
+    margin-bottom: 24px;
+    color: #64748b;
+  }
+}
+
+// 商品を探すボタン
+.empty-cart-button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  background-color: $primary-color;
+  color: #ffffff;
+
+  &:hover {
+    color: #ffffff;
+    text-decoration: none;
+  }
+}
+
+// 商品一覧へ戻る
+.cart-back-link {
+  margin-top: 24px;
+}
+
+// タブレット・スマートフォン
+@media (max-width: 768px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+// スマートフォン
+@media (max-width: 480px) {
+  .cart-item {
+    flex-direction: column;
+  }
+
+  .cart-item-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .cart-quantity-form {
+    flex-wrap: wrap;
+  }
+}

@@ -1,34 +1,70 @@
-<h1>注文履歴</h1>
 
-<!-- 注文履歴があるか確認 -->
-<% if @orders.any? %>
-  <!-- 注文を繰り返し表示 -->
-  <% @orders.each do |order| %>
+<div class="orders-page">
 
-    <div>
-      <!-- 注文番号 -->
-      <h2>注文番号：<%= order.id %></h2>
+  <!-- ページタイトル -->
+  <h1>注文履歴</h1>
+  <p class="orders-description">これまでにご注文いただいた内容を確認できます。</p>
 
-      <!-- 注文日 -->
-      <p>注文日：<%= order.created_at.strftime("%Y年%m月%d日") %></p>
+  <!-- 注文履歴があるか確認 -->
+  <% if @orders.any? %>
 
-      <!-- 合計金額 -->
-      <p>合計金額：<%= number_with_delimiter(order.total_price) %>円</p>
+    <!-- 注文カード一覧 -->
+    <div class="orders-list">
 
-      <!-- 注文詳細へのリンク -->
-      <%= link_to "注文詳細を見る", order_path(order) %>
+      <!-- 注文ごとにカードを作成 -->
+      <% @orders.each do |order| %>
+        <div class="order-card">
+
+          <!-- 注文番号 -->
+          <div class="order-card-header">
+            <h2>注文番号：<%= order.id %></h2>
+            <span>注文済み</span>
+          </div>
+
+          <!-- 注文情報 -->
+          <div class="order-card-info">
+
+            <!-- 注文日 -->
+            <div>
+              <p class="order-label">注文日</p>
+              <p><%= order.created_at.strftime("%Y年%m月%d日") %></p>
+            </div>
+
+            <!-- 合計金額 -->
+            <div>
+              <p class="order-label">合計金額</p>
+              <p class="order-total">
+                <%= number_with_delimiter(order.total_price) %>円
+              </p>
+            </div>
+
+          </div>
+
+          <!-- 注文詳細へのリンク -->
+          <%= link_to "注文詳細を見る",
+              order_path(order),
+              class: "order-detail-button" %>
+
+        </div>
+      <% end %>
+
     </div>
 
-    <hr>
+  <% else %>
+
+    <!-- 注文履歴がない場合 -->
+    <div class="empty-orders">
+      <p>注文履歴はありません。</p>
+      <%= link_to "商品を探す",
+          products_path,
+          class: "empty-orders-button" %>
+    </div>
 
   <% end %>
 
-<% else %>
-  <!-- 注文履歴がない場合 -->
-  <p>注文履歴はありません。</p>
-<% end %>
+  <!-- 商品一覧へ戻るリンク -->
+  <div class="orders-back-link">
+    <%= link_to "← 商品一覧へ戻る", products_path %>
+  </div>
 
-<!-- 商品一覧へ戻るリンク -->
-<%= link_to "商品一覧へ戻る", products_path %>
-
-
+</div>

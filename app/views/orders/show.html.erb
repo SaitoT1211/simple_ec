@@ -1,30 +1,77 @@
-<h1>注文完了</h1>
 
-<!-- 注文番号を表示 -->
-<p>注文番号：<%= @order.id %></p>
+<div class="order-detail-page">
 
-<!-- 注文金額を表示 -->
-<p>合計金額：<%= number_with_delimiter(@order.total_price) %>円</p>
-
-<h2>注文商品</h2>
-
-<!-- 注文した商品を繰り返し表示 -->
-<% @order.order_items.each do |order_item| %>
-
-  <div>
-    <!-- 商品名 -->
-    <p>商品名：<%= order_item.product.name %></p>
-
-    <!-- 商品価格 -->
-    <p>価格：<%= number_with_delimiter(order_item.price) %>円</p>
-
-    <!-- 注文数量 -->
-    <p>数量：<%= order_item.quantity %>個</p>
+  <!-- 注文完了メッセージ -->
+  <div class="order-complete-message">
+    <h1>ご注文ありがとうございます！</h1>
+    <p>ご注文が正常に完了しました。</p>
   </div>
 
-  <hr>
+  <!-- 注文情報 -->
+  <div class="order-info-card">
+    <h2>注文情報</h2>
 
-<% end %>
+    <!-- 注文番号 -->
+    <div class="order-info-row">
+      <span>注文番号</span>
+      <strong><%= @order.id %></strong>
+    </div>
 
-<!-- 商品一覧へ戻るリンク -->
-<%= link_to "商品一覧へ戻る", products_path %>
+    <!-- 注文日 -->
+    <div class="order-info-row">
+      <span>注文日</span>
+      <strong><%= @order.created_at.strftime("%Y年%m月%d日") %></strong>
+    </div>
+
+    <!-- 合計金額 -->
+    <div class="order-info-row">
+      <span>合計金額</span>
+      <strong class="order-detail-total">
+        <%= number_with_delimiter(@order.total_price) %>円
+      </strong>
+    </div>
+  </div>
+
+  <!-- 注文商品 -->
+  <div class="ordered-products">
+    <h2>ご注文商品</h2>
+
+    <!-- 注文した商品を繰り返し表示 -->
+    <% @order.order_items.each do |order_item| %>
+      <div class="ordered-product-card">
+
+        <!-- 商品名 -->
+        <div class="ordered-product-name">
+          <%= order_item.product.name %>
+        </div>
+
+        <!-- 商品価格 -->
+        <div>
+          <span>価格</span>
+          <strong><%= number_with_delimiter(order_item.price) %>円</strong>
+        </div>
+
+        <!-- 注文数量 -->
+        <div>
+          <span>数量</span>
+          <strong><%= order_item.quantity %>個</strong>
+        </div>
+
+        <!-- 商品ごとの小計 -->
+        <div>
+          <span>小計</span>
+          <strong>
+            <%= number_with_delimiter(order_item.price * order_item.quantity) %>円
+          </strong>
+        </div>
+
+      </div>
+    <% end %>
+  </div>
+
+  <!-- 商品一覧へ戻る -->
+  <div class="order-detail-back">
+    <%= link_to "商品一覧へ戻る", products_path, class: "order-detail-back-button" %>
+  </div>
+
+</div>

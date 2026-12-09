@@ -1,0 +1,101 @@
+
+/* 共通カラー設定 */
+@use "variables" as *;
+
+/* ==========================
+   ログイン・会員登録画面
+========================== */
+
+// 画面全体
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+// 入力フォームのカード
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+
+  h1 {
+    margin: 0;
+    text-align: center;
+    font-size: 26px;
+  }
+}
+
+// 説明文
+.auth-description {
+  margin: 12px 0 28px;
+  color: #64748b;
+  text-align: center;
+}
+
+// エラーメッセージ
+.auth-error {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+// 通知メッセージ
+.auth-notice {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+// 入力フォーム
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// 入力欄のグループ
+.auth-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+// ログイン・登録ボタン
+.auth-submit-button {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+// リンク
+.auth-links {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+// スマートフォン
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 18px;
+  }
+}

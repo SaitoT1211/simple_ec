@@ -1,4 +1,7 @@
 class CartController < ApplicationController
+  
+  # ログイン前でもカート機能を利用可能にする
+  allow_unauthenticated_access
 
   # カート画面を表示する処理
   def index 
