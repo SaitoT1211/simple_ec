@@ -13,4 +13,4 @@ bin/rails assets:precompile
 bin/rails assets:clean
 
 # データベースのテーブルを作成・更新する
-bin/rails db:migrate
+bin/rails db:prepare
