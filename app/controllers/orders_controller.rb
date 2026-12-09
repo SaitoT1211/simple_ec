@@ -1,5 +1,41 @@
 class OrdersController < ApplicationController
 
+  # 注文確認画面を表示する処理
+  def confirm
+    # カート情報を取得
+    cart = session[:cart] || {}
+
+    # カートが空なら商品一覧へ戻る
+    if cart.empty?
+      redirect_to products_path
+      return
+    end
+
+    # カート内の商品を取得
+    @cart_items = Product.where(id: cart.keys)
+
+    # 合計金額を計算
+    @total_price = 0 
+
+    @cart_items.each do |product|
+      quantity = cart[product.id.to_s]
+      @total_price += product.price * quantity
+    end
+
+    # 確認画面を表示した時点の商品情報を保存
+    session[:confirmed_cart] = {}
+
+    @cart_items.each do |product|
+      session[:confirmed_cart][product.id.to_s] = {
+        quantity: cart[product.id.to_s],
+        price: product.price
+      }
+    end
+
+  end
+
+
+
   # 注文を確定する処理
   def create
     #カート情報を取得
@@ -16,6 +52,34 @@ class OrdersController < ApplicationController
 
     #カート内の商品を取得
     products = Product.where(id: cart.keys)
+
+    # 注文確認画面で保存した商品情報を取得
+    confirmed_cart = session[:confirmed_cart] || {}
+
+    # カートの商品と確認済み商品の数・IDを比較
+    if cart.keys.sort != confirmed_cart.keys.sort ||
+       cart.length != products.length
+
+       redirect_to cart_path, alert: "カートの内容が変更されています。もう一度確認してください。"
+       return
+    end
+
+    # 商品ごとの数量と価格を比較
+    products.each do |product|
+      product_id = product.id.to_s
+      confirmed_item = confirmed_cart[product_id]
+
+      # 数量または価格が変更されていないか確認
+      if confirmed_item.nil? ||
+        confirmed_item["quantity"].to_i != cart[product_id] ||
+        confirmed_item["price"].to_i != product.price
+
+        redirect_to cart_path, alert: "商品情報が変更されています。もう一度確認してください。"
+        return
+      end
+    end
+
+
 
     # 注文金額を計算
     products.each do |product|
@@ -41,6 +105,9 @@ class OrdersController < ApplicationController
 
     #カートを空にする
     session[:cart] = {}
+
+    # 注文確認用のデータも削除
+    session.delete(:confirmed_cart)
 
     #注文完了画面へ移動
     redirect_to order_path(order)

@@ -83,12 +83,10 @@
           </strong>
         </div>
 
-        <!-- 注文確定ボタン -->
-        <%= button_to "注文を確定する",
-            create_order_path,
-            method: :post,
+        <!-- 注文確認画面へ進む -->
+        <%= link_to  "注文手続きへ",
+            confirm_order_path,
             class: "checkout-button" %>
-
       </div>
 
     </div>

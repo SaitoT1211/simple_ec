@@ -42,12 +42,15 @@ Rails.application.routes.draw do
   #注文を確定するURL
   post "orders" , to: "orders#create", as: :create_order
 
+  # 注文確認画面
+  get "orders/confirm", to: "orders#confirm", as: :confirm_order
+  
   # 注文詳細画面を表示するURL
   get "orders/:id", to: "orders#show", as: :order
 
   # 注文履歴一覧を表示するURL
   get "orders",to: "orders#index", as: :orders 
-
+  
   # ユーザー登録画面
   get "sign_up", to: "registrations#new"
 

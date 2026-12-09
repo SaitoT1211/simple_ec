@@ -1,0 +1,62 @@
+
+<div class="order-confirm-page">
+
+  <!-- ページタイトル -->
+  <h1>注文内容の確認</h1>
+  <p class="order-confirm-description">
+    以下の内容で注文してよろしいですか？
+  </p>
+
+  <!-- 注文商品一覧 -->
+  <div class="order-confirm-card">
+    <h2>ご注文商品</h2>
+
+    <% @cart_items.each do |product| %>
+      <div class="confirm-product">
+
+        <!-- 商品名 -->
+        <strong><%= product.name %></strong>
+
+        <!-- 商品価格 -->
+        <p>
+          価格：
+          <%= number_with_delimiter(product.price) %>円
+        </p>
+
+        <!-- 数量 -->
+        <p>
+          数量：
+          <%= session[:cart][product.id.to_s] %>個
+        </p>
+
+        <!-- 小計 -->
+        <p>
+          小計：
+          <%= number_with_delimiter(
+            product.price * session[:cart][product.id.to_s]
+          ) %>円
+        </p>
+
+      </div>
+    <% end %>
+
+    <!-- 合計金額 -->
+    <div class="confirm-total">
+      <span>合計金額</span>
+      <strong><%= number_with_delimiter(@total_price) %>円</strong>
+    </div>
+  </div>
+
+  <!-- 注文確定フォーム -->
+  <%= button_to "この内容で注文する",
+      create_order_path,
+      method: :post,
+      data: { turbo_confirm: "本当に注文しますか？" },
+      class: "confirm-order-button" %>
+
+  <!-- カートへ戻る -->
+  <div class="confirm-back-link">
+    <%= link_to "カートに戻る", cart_path %>
+  </div>
+
+</div>

@@ -1,0 +1,90 @@
+
+/* 共通カラー設定 */
+@use "variables" as *;
+
+/* ==========================
+   注文確認画面
+========================== */
+
+// 画面全体
+.order-confirm-page {
+  padding-bottom: 40px;
+}
+
+// 説明文
+.order-confirm-description {
+  margin-top: -16px;
+  margin-bottom: 28px;
+  color: #64748b;
+}
+
+// 注文内容カード
+.order-confirm-card {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  background-color: #ffffff;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+}
+
+// 商品ごとの情報
+.confirm-product {
+  padding: 18px 0;
+  border-bottom: 1px solid $border-color;
+
+  strong {
+    font-size: 17px;
+  }
+
+  p {
+    margin: 8px 0;
+    color: #475569;
+  }
+}
+
+// 合計金額
+.confirm-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid $border-color;
+
+  strong {
+    color: $primary-color;
+    font-size: 26px;
+  }
+}
+
+// 注文確定ボタン
+.confirm-order-button {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+// カートへ戻るリンク
+.confirm-back-link {
+  margin-top: 20px;
+  text-align: center;
+}
+
+// スマートフォン
+@media (max-width: 480px) {
+  .order-confirm-card {
+    padding: 18px;
+  }
+
+  .confirm-total strong {
+    font-size: 21px;
+  }
+}
