@@ -1,0 +1,142 @@
+// 色を調整する機能を読み込む
+@use "sass:color";
+
+/* ==========================
+   カラー設定
+========================== */
+
+$primary-color: #2563eb;
+$background-color: #f8fafc;
+$text-color: #333333;
+$border-color: #e5e7eb;
+
+
+/* ==========================
+   全体の基本設定
+========================== */
+// すべての要素のサイズ計算を統一
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: $background-color;
+  color: $text-color;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  color: #222222;
+  font-size: 28px;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button,
+input[type="submit"] {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: $primary-color;
+  color: white;
+  cursor: pointer;
+
+  &:hover {
+    background-color: color.adjust($primary-color, $lightness: -10%);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ==========================
+   ヘッダー
+========================== */
+
+// ヘッダー全体
+.site-header {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid $border-color;
+}
+
+// ヘッダー内部
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// サイトロゴ
+.site-logo {
+  color: $primary-color;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+// ナビゲーション
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  a {
+    color: $text-color;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+
+  // ログアウトフォーム
+  form {
+    margin: 0;
+  }
+}
+
+// ログアウトボタン
+.logout-button {
+  background-color: #64748b;
+
+  &:hover {
+    background-color: #475569;
+  }
+}
+
+// ページ本文
+.main-content {
+  max-width: 1200px;
+  min-height: 80vh;
+  margin: 40px auto;
+  padding: 0 24px;
+}

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Simple EC" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Simple EC">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- CSSとJavaScriptを読み込む -->
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+    <!-- サイト共通ヘッダー -->
+    <header class="site-header">
+      <div class="header-inner">
+
+        <!-- サイトロゴ -->
+        <%= link_to "Simple EC", root_path, class: "site-logo" %>
+
+        <!-- ナビゲーション -->
+        <nav class="header-nav">
+
+          <!-- 商品一覧 -->
+          <%= link_to "商品一覧", products_path %>
+
+          <!-- カート -->
+          <%= link_to "カート", cart_path %>
+
+          <!-- ログイン状態による表示切り替え -->
+          <% if authenticated? %>
+            <%= link_to "注文履歴", orders_path %>
+
+            <!-- ログアウト -->
+            <%= button_to "ログアウト",
+                session_path,
+                method: :delete,
+                class: "logout-button" %>
+          <% else %>
+            <!-- ログイン -->
+            <%= link_to "ログイン", new_session_path %>
+
+            <!-- 新規会員登録 -->
+            <%= link_to "新規会員登録", "/sign_up" %>
+          <% end %>
+
+        </nav>
+      </div>
+    </header>
+
+    <!-- 各画面の内容 -->
+    <main class="main-content">
+      <%= yield %>
+    </main>
+
+  </body>
+</html>

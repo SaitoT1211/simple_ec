@@ -1,0 +1,57 @@
+<h1>商品登録</h1>
+
+<!-- 入力エラーがある場合だけ表示 -->
+<% if @product.errors.any? %>
+  <div style="color: red;">
+    <!-- エラー件数 -->
+    <p>エラー件数：<%= @product.errors.count %></p>
+
+    <!-- エラー内容 -->
+    <% @product.errors.full_messages.each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  </div>
+<% end %>
+
+<!-- 商品登録フォームを作成 -->
+<%= form_with model: @product, local: true do |form| %>
+
+  <!-- 商品名の入力欄 -->
+  <div>
+    <%= form.label :name, "商品名" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <!-- 商品カテゴリーの入力欄 -->
+  <div>
+    <%= form.label :category, "カテゴリー" %>
+    <%= form.select :category, [
+      ["パソコン", "パソコン"],
+      ["周辺機器", "周辺機器"],
+      ["文房具", "文房具"]
+    ], { include_blank: "カテゴリーを選択してください" } %> 
+  </div>
+
+
+  <!-- 価格の入力欄 -->
+  <div>
+    <%= form.label :price, "価格" %>
+    <%= form.number_field :price %>
+  </div>
+
+  <!-- 商品説明の入力欄 -->
+  <div>
+    <%= form.label :description, "商品説明" %>
+    <%= form.text_area :description %>
+  </div>
+
+  <!-- 商品画像の入力欄 -->
+  <div>
+    <%= form.label :image, "商品画像" %>
+    <%= form.file_field :image %>
+  </div>
+
+  <!-- 登録ボタン -->
+  <%= form.submit "商品を登録する" %>
+
+<% end %>

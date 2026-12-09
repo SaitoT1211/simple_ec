@@ -1,0 +1,88 @@
+<h1>商品一覧</h1>
+
+
+<!-- ログイン状態によって表示を切り替える -->
+<% if authenticated? %>
+
+  <!-- ログイン中 -->
+  <%= button_to "ログアウト", session_path, method: :delete %>
+
+<% else %>
+
+  <!-- ログアウト中 -->
+  <%= link_to "ログイン", new_session_path %>
+  <%= link_to "新規会員登録", "/sign_up" %>
+
+<% end %>
+
+
+<!-- 商品登録画面へのリンク -->
+<%= link_to "商品を登録する", new_product_path %>
+
+  <!-- 商品検索フォーム -->
+  <%= form_with url: products_path, method: :get do |form| %>
+
+    <!-- 検索キーワードの入力欄 -->
+    <%= form.text_field :keyword, value: params[:keyword], placeholder: "商品名を入力" %>
+
+    <!-- カテゴリー選択欄 -->
+    <%= form.select :category, [
+        ["パソコン", "パソコン"],
+        ["周辺機器", "周辺機器"],
+        ["文房具", "文房具"]
+      ], { include_blank: "すべてのカテゴリー" },
+      { selected: params[:category] } %>
+
+    <!-- 検索ボタン -->
+    <%= form.submit "検索" %>
+  <% end %>
+
+  <!-- 商品一覧に戻るリンク（検索解除） -->
+  <%= link_to "検索を解除する", products_path %>
+
+  <% if @products.any? %>
+
+    <!-- 商品一覧を繰り返し表示 -->
+    <% @products.each do |product| %>
+
+      <div>
+        <!-- 商品画像が登録されているか確認 -->
+        <% if product.image.attached? %>
+
+          <!-- 商品画像を表示 -->
+          <%= image_tag product.image, width: 200 %>
+        <% end %>
+
+        <!-- 商品名 -->
+        <h2>
+          <%= product.name %>
+        </h2>
+
+        <!-- 商品カテゴリー -->
+        <p>
+          カテゴリー：<%= product.category %>
+        </p>
+
+        <!-- 商品価格 -->
+        <p>
+          価格：<%= number_with_delimiter(product.price) %>円
+        </p>
+
+        <!-- 商品詳細画面へのリンク -->
+        <%= link_to "商品詳細を見る", product_path(product) %>
+      </div>
+
+      <hr>
+    <% end %>
+
+  <% else %>
+    <!-- 商品が見つからなかった場合 -->
+    <p>該当する商品はありません。</p>
+
+<% end %>
+
+<!-- 注文履歴へのリンク -->
+<%= link_to "注文履歴を見る", orders_path %>
+
+<!-- ショッピングカートへのリンク -->
+<%= link_to "カートを見る", cart_path %>

@@ -1,0 +1,34 @@
+<h1>注文履歴</h1>
+
+<!-- 注文履歴があるか確認 -->
+<% if @orders.any? %>
+  <!-- 注文を繰り返し表示 -->
+  <% @orders.each do |order| %>
+
+    <div>
+      <!-- 注文番号 -->
+      <h2>注文番号：<%= order.id %></h2>
+
+      <!-- 注文日 -->
+      <p>注文日：<%= order.created_at.strftime("%Y年%m月%d日") %></p>
+
+      <!-- 合計金額 -->
+      <p>合計金額：<%= number_with_delimiter(order.total_price) %>円</p>
+
+      <!-- 注文詳細へのリンク -->
+      <%= link_to "注文詳細を見る", order_path(order) %>
+    </div>
+
+    <hr>
+
+  <% end %>
+
+<% else %>
+  <!-- 注文履歴がない場合 -->
+  <p>注文履歴はありません。</p>
+<% end %>
+
+<!-- 商品一覧へ戻るリンク -->
+<%= link_to "商品一覧へ戻る", products_path %>
+
+

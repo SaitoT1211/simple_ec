@@ -1,0 +1,7 @@
+ja:
+  activerecord:
+    attributes:
+      product:
+        name: 商品名
+        price: 価格
+        category: カテゴリー

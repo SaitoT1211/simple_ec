@@ -1,0 +1,55 @@
+<h1>商品編集</h1>
+
+<!-- 入力エラーがある場合 -->
+<% if @product.errors.any? %>
+  <% @product.errors.full_messages.each do |message| %>
+    <p style="color: red;"><%= message %></p>
+  <% end %>
+<% end %>
+
+
+<!-- 商品編集フォームを作成 -->
+<%= form_with model: @product do |form| %>
+
+  <!-- 商品名の入力欄 -->
+  <div>
+    <%= form.label :name, "商品名" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <!-- 商品カテゴリーの入力欄 -->
+  <div>
+    <%= form.label :category, "カテゴリー" %>
+    <%= form.select :category, [
+      ["パソコン", "パソコン"],
+      ["周辺機器", "周辺機器"],
+      ["文房具", "文房具"]
+    ], { include_blank: "カテゴリーを選択してください" } %>
+  </div>
+
+
+  <!-- 価格の入力欄 -->
+  <div>
+    <%= form.label :price, "価格" %>
+    <%= form.number_field :price %>
+  </div>
+
+  <!-- 商品説明の入力欄 -->
+  <div>
+    <%= form.label :description, "商品説明" %>
+    <%= form.text_area :description %>
+  </div>
+
+  <!-- 商品画像の入力欄 -->
+  <div>
+    <%= form.label :image, "商品画像" %>
+    <%= form.file_field :image %>
+  </div>
+
+  <!-- 更新ボタン -->
+  <%= form.submit "商品を更新する" %>
+
+<% end %>
+
+<!-- 商品詳細画面へ戻るリンク -->
+<%= link_to "商品詳細へ戻る", product_path(@product) %>s
