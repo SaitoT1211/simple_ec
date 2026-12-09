@@ -42,9 +42,6 @@ class OrdersController < ApplicationController
       return
     end
 
-    #注文金額を初期化
-    total_price = 0
-
     #カート内の商品を取得
     products = Product.where(id: cart.keys)
 
