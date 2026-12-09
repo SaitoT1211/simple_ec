@@ -67,3 +67,8 @@ end
 
 # SCSSを使うためのGem
 gem "dartsass-rails"
+
+#本番環境ではPostgreSQLを使用する
+group :production do
+  gem "pg"
+end
