@@ -12,5 +12,5 @@ bin/rails assets:precompile
 # 古いアセットを整理する
 bin/rails assets:clean
 
-# データベースのテーブルを作成・更新する
-bin/rails db:prepare
+# 本番データベースのマイグレーションを実行する
+RAILS_ENV=production bin/rails db:migrate --trace
