@@ -6,8 +6,16 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "should get create" do
-    get registrations_create_url
-    assert_response :success
+  test "should create user" do
+    post sign_up_path, params:{
+      user: {
+        name: "テストユーザー",
+        email_address: "test@example.com",
+        password: "password123",
+        password_confirmation: "password123"
+      }
+    }
+
+    assert_response :redirect
   end
 end
