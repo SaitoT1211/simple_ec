@@ -48,7 +48,7 @@
           class: "add-cart-button" %>
 
       <!-- ログイン中だけ編集・削除ボタンを表示 -->
-      <% if authenticated? %>
+      <% if authenticated? && current_user.admin? %>
         <div class="product-management">
 
           <!-- 商品編集画面へのリンク -->

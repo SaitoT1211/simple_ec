@@ -8,8 +8,8 @@
       <p>お気に入りの商品を見つけましょう。</p>
     </div>
 
-    <!-- ログイン中だけ商品登録ボタンを表示 -->
-    <% if authenticated? %>
+    <!-- 管理者だけ商品登録ボタンを表示 -->
+    <% if authenticated? && current_user.admin? %>
       <%= link_to "＋ 商品を登録する",
           new_product_path,
           class: "register-button" %>

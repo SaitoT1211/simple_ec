@@ -3,6 +3,9 @@ class ProductsController < ApplicationController
   #ログイン前でも商品一覧と商品詳細は閲覧可能
   allow_unauthenticated_access only: [:index, :show]
 
+  # 商品の登録・編集・削除は管理者だけに許可
+  before_action :require_admin, except: [:index, :show]
+
   # 商品情報を取得する処理を共通化
   before_action :set_product, only: [:show, :edit, :update, :destroy]
 
@@ -82,6 +85,14 @@ class ProductsController < ApplicationController
 
   #ここから下は共通処理 外部から直接呼び出せない - private は、その下にあるメソッドに適用される
   private
+
+  # 管理者かどうかを確認する
+  def require_admin
+    unless current_user&.admin?
+      redirect_to products_path,alert: "管理者権限が必要です"
+    end
+  end
+
 
   # 商品情報を取得する共通処理
   def set_product

@@ -14,3 +14,6 @@ bin/rails assets:clean
 
 # 本番データベースのマイグレーションを実行する
 RAILS_ENV=production bin/rails db:migrate --trace
+
+# 指定したメールアドレスのユーザーを管理者にする
+RAILS_ENV=production bin/rails runner 'User.find_by!(email_address: ENV.fetch("ADMIN_EMAIL")).update!(admin: true)'
