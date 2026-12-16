@@ -35,6 +35,24 @@ class ProductsController < ApplicationController
 
   # 商品詳細を表示する処理
   def show
+    # 商品に投稿されたレビューを新しい順に取得
+    @reviews = @product.reviews.includes(:user).order(created_at: :desc)
+
+    #商品の平均評価を取得
+    @average_rating = @product.reviews.average(:rating)
+
+    #ログイン中のユーザーが購入済化を確認
+    if authenticated?
+      purchased = current_user.orders
+                              .joins(:order_items)
+                              .where(order_items: { product_id: @product.id })
+                              .exists?
+    
+      #購入済みで、まだレビューしていない場合だけ投稿可能
+      @can_review = purchased && !@product.reviews.exists?(user_id: current_user.id)
+    else
+      @can_review = false
+    end
   end
 
   # 商品編集画面を表示する処理

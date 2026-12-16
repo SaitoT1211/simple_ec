@@ -17,6 +17,11 @@ Rails.application.routes.draw do
     :update,
     :destroy
   ]
+  
+  # 商品レビューに関するURL
+  resources :products, only: [] do
+    resources :reviews, only: [:create, :destroy, :edit, :update]
+  end
 
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

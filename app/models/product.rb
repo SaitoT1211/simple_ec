@@ -6,6 +6,9 @@ class Product < ApplicationRecord
   #1つの商品に複数の注文商品を紐づける
   has_many :order_items
 
+  #1つの商品に複数のレビューを紐づける
+  has_many :reviews, dependent: :destroy
+
   # 商品名は必須
   validates :name, presence: { message: "を入力してください" }
 

@@ -69,6 +69,93 @@
     </div>
   </div>
 
+  <!-- レビュー欄 -->
+  <div class="review-section">    
+    <h2>商品レビュー</h2>
+
+    <!-- 平均評価 -->
+    <% if @average_rating.present? %>
+      <p>
+        平均評価：
+        <%= @average_rating.round(1) %> / 5
+      </p>
+    <% else %>
+      <p>まだレビューはありません。</p>
+    <% end %>
+
+    <!-- 投稿済みレビューの一覧 -->
+    <div class="review-list">
+
+      <h3>みんなのレビュー</h3>
+
+      <% if @reviews.any? %>
+        <% @reviews.each do |review| %>
+          <div class="review-item">
+
+            <!-- 星評価 -->
+            <p>
+              <%= "★" * review.rating %>
+              <%= "☆" * (5 - review.rating) %>
+            </p>
+
+            <!-- コメント -->
+            <p><%= review.comment %></p>
+
+            <!-- 投稿日 -->
+            <small>
+              投稿日：<%= review.created_at.strftime("%Y年%m月%d日 %H:%M") %>
+            </small>
+
+            <!-- 自分のレビューだけ削除ボタンを表示 -->
+            <% if authenticated? && review.user_id == current_user.id %>
+
+              <%= link_to "レビューを編集する",
+                  edit_product_review_path(@product, review) %>
+
+              <%= button_to "レビューを削除する",
+                  product_review_path(@product, review),
+                  method: :delete,
+                  data: { turbo_confirm: "このレビューを削除しますか？" } %>
+            <% end %>
+
+          </div>
+        <% end %>
+
+      <% else %>
+        <p>まだレビューはありません。</p>
+      <% end %>
+
+    </div>
+    
+    <!-- レビュー投稿フォーム -->
+    <% if @can_review %>
+      <%= form_with model: [@product, Review.new] do |form| %>
+
+        <div>
+          <%= form.label :rating, "評価（1〜5）" %>
+          <%= form.select :rating, (1..5).to_a.reverse.map { |n| ["★" * n, n] },
+              { prompt: "評価を選択してください" } %>
+        </div>
+
+        <div>
+          <%= form.label :comment, "コメント" %>
+          <%= form.text_area :comment %>
+        </div>
+
+        <%= form.submit "レビューを投稿する" %>
+      <% end %>
+
+    <% elsif !authenticated? %>
+      <p>レビューを投稿するにはログインしてください。</p>
+
+    <% else %>
+      <p> 購入済みの商品で、まだレビューしていない場合に投稿できます。</p>
+    <% end %>
+
+  </div>
+
+  
+
   <!-- 商品一覧へ戻るリンク -->
   <div class="back-link-area">
     <%= link_to "← 商品一覧へ戻る", products_path %>
